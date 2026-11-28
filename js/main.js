@@ -7,13 +7,20 @@
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
+    var closeMenu = function () {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+    };
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("is-open")) {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Open menu");
+        closeMenu();
         toggle.focus();
       }
+    });
+    nav.addEventListener("click", function (e) {
+      var link = e.target.closest("a");
+      if (link && nav.classList.contains("is-open")) closeMenu();
     });
   }
 

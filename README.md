@@ -16,6 +16,8 @@ Plain HTML/CSS/JS with no build step. All links are relative, so the site works 
 | `parents.html` | Parents and FAQ: anti-bullying / safety / school benefits, first visit step by step, safety practices, FAQ, events (dates to be announced) |
 | `contact.html` | Free intro class / Founding Families waitlist form. On eclipsetaekwondo.com it is protected by Cloudflare Turnstile and sent by the site's Cloudflare Worker (`/api/contact`). Copies hosted elsewhere, like GitHub Pages, point visitors to eclipsetaekwondo.com. No email address or phone is published. |
 | `classes.html` | Redirect to `programs.html` so old links keep working |
+| `privacy.html` | Privacy Policy (contact form data, Cloudflare, no tracking) |
+| `terms.html` | Terms of Use for the informational website |
 
 `css/styles.css` holds the whole design; `js/main.js` runs the mobile menu, the footer year and the contact form (Turnstile + submit to `/api/contact`).
 
