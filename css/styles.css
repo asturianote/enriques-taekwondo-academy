@@ -142,7 +142,7 @@ p{margin:0 0 1em}
 .t-white{border-top-color:var(--belt-white)}.t-yellow{border-top-color:var(--belt-yellow)}.t-green{border-top-color:var(--belt-green)}
 .t-blue{border-top-color:var(--belt-blue)}.t-red{border-top-color:var(--belt-red)}.t-black{border-top-color:#555}.t-orange{border-top-color:var(--orange)}.t-gold{border-top-color:var(--gold)}
 
-/* Founding Families */
+/* Founding Members */
 .split{display:grid;gap:2.5rem;align-items:center}
 @media (min-width:900px){.split{grid-template-columns:1fr 1fr}.split.wide-left{grid-template-columns:1.15fr .85fr}}
 .perks{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.75rem}
@@ -385,3 +385,13 @@ p{margin:0 0 1em}
   .hero-photo img{aspect-ratio:4/3}
   .actions .btn{flex:1 1 100%}
 }
+
+/* Founding Members page: breadcrumb, 3-step visit row, mid-width nav, hero-tag link */
+.crumbs{font:600 .75rem/1.4 var(--display);letter-spacing:.1em;text-transform:uppercase;margin:0 0 1.25rem;color:#C8C8C8}
+.crumbs a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.crumbs a:hover{color:#FFC329}
+@media (min-width:760px){.visit.cols-3{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:961px) and (max-width:1180px){.nav{gap:1.1rem}}
+a.hero-tag{text-decoration:none;color:var(--white)}
+a.hero-tag:hover{color:var(--white)}
+a.hero-tag:hover b{color:#FFC329}

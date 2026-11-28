@@ -9,12 +9,13 @@ Plain HTML/CSS/JS with no build step. All links are relative, so the site works 
 ## Pages
 | File | Page |
 |---|---|
-| `index.html` | Home: "Discipline Starts Here." hero, belt stripe, Discipline / Confidence / Safety / Progress, program tiles, Founding Families waitlist, instructor teaser, photo gallery |
+| `index.html` | Home: "Discipline Starts Here." hero, belt stripe, Discipline / Confidence / Safety / Progress, program tiles, Founding Members, instructor teaser, photo gallery |
 | `programs.html` | Belt path, programs by age and belt (Little Warriors to Black Belt, Teen + Adult, Family Class), teams, private classes, holiday camps, belt testing |
 | `schedule.html` | Weekly Monday–Friday schedule in the guideline pastel colors (grid on desktop, per-day cards on phones), free-class panel, 3-step "how it works" |
 | `about.html` | Master Enrique Suarez: bio, mission, credential stats, credentials table, Five Tenets with Korean names, "Our promise" |
 | `parents.html` | Parents and FAQ: anti-bullying / safety / school benefits, first visit step by step, safety practices, FAQ, events (dates to be announced) |
-| `contact.html` | Free intro class / Founding Families waitlist form. On eclipsetaekwondo.com it is protected by Cloudflare Turnstile and sent by the site's Cloudflare Worker (`/api/contact`). Copies hosted elsewhere, like GitHub Pages, point visitors to eclipsetaekwondo.com. No email address or phone is published. |
+| `founding-members.html` | Founding Members: benefits, programs, how to join, and FAQ, with CTAs to the contact form |
+| `contact.html` | Free intro class / Founding Members form. On eclipsetaekwondo.com it is protected by Cloudflare Turnstile and sent by the site's Cloudflare Worker (`/api/contact`). Copies hosted elsewhere, like GitHub Pages, point visitors to eclipsetaekwondo.com. No email address or phone is published. |
 | `classes.html` | Redirect to `programs.html` so old links keep working |
 | `privacy.html` | Privacy Policy (contact form data, Cloudflare, no tracking) |
 | `terms.html` | Terms of Use for the informational website |
