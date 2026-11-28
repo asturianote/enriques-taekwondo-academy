@@ -9,7 +9,7 @@ Plain HTML/CSS/JS with no build step. All links are relative, so the site works 
 ## Pages
 | File | Page |
 |---|---|
-| `index.html` | Home: "Discipline Starts Here." hero, belt stripe, Discipline / Confidence / Safety / Progress, program tiles, Founding Members, instructor teaser, photo gallery |
+| `index.html` | Home: "Re-defining Martial Arts." hero, belt stripe, Discipline / Confidence / Safety / Progress, program tiles, Founding Members, instructor teaser, photo gallery |
 | `programs.html` | Belt path, programs by age and belt (Little Warriors to Black Belt, Teen + Adult, Family Class), teams, private classes, holiday camps, belt testing |
 | `schedule.html` | Weekly Monday–Friday schedule in the guideline pastel colors (grid on desktop, per-day cards on phones), free-class panel, 3-step "how it works" |
 | `about.html` | Master Enrique Suarez: bio, mission, credential stats, credentials table, Five Tenets with Korean names, "Our promise" |
