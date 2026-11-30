@@ -395,3 +395,22 @@ p{margin:0 0 1em}
 a.hero-tag{text-decoration:none;color:var(--white)}
 a.hero-tag:hover{color:var(--white)}
 a.hero-tag:hover b{color:#FFC329}
+
+/* Founding Members page: tighter layout and larger headings */
+.fm-page h1{font-size:clamp(2.25rem,6.2vw,3.5rem);letter-spacing:-.015em}
+.fm-page h2{font-size:clamp(1.75rem,3.2vw,2.25rem)}
+.fm-page .page-hero{padding:clamp(2rem,4.5vw,3rem) 0}
+.fm-page .section{padding:clamp(1.75rem,4.5vw,2.75rem) 0}
+.fm-page .section-head{margin-bottom:1.15rem}
+.fm-page .cta-band{padding:clamp(1.5rem,4vw,2.25rem) 0}
+.fm-page .cta-band h2{margin-bottom:.25rem}
+.fm-page .actions{margin-top:1.25rem}
+.fm-page .crumbs{margin-bottom:.85rem}
+.fm-perks{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+@media (min-width:700px){.fm-perks{grid-template-columns:1fr 1fr}}
+.fm-perks li{background:var(--cream);border-left:4px solid var(--gold);padding:.85rem 1rem}
+.fm-perks b{display:block;font:700 .98rem/1.25 var(--display);margin-bottom:.2rem}
+.fm-perks span{font-size:.92rem;color:var(--caption)}
+.fm-note{margin:1rem 0 0;font:700 .95rem/1.4 var(--display)}
+.fm-area{margin:1.25rem 0 0;color:var(--text-2);font-size:1rem;max-width:46rem}
+.fm-page .visit div{padding:1rem 1.05rem}
