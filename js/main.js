@@ -31,6 +31,30 @@
   // No email address is ever placed in the page; the Worker holds it server-side.
   var form = document.querySelector("#trial-form");
   if (form) {
+    // Preselect the interest menu from ?interest= (Founding Members CTAs use founding-members).
+    var interestParam = new URLSearchParams(location.search).get("interest");
+    if (interestParam) {
+      var select = form.querySelector("[name=interest]");
+      if (select) {
+        var wanted = interestParam.trim().toLowerCase().replace(/[\s_]+/g, "-");
+        var aliases = {
+          "founding-members": "Founding Members",
+          "founding-member": "Founding Members",
+          "founders": "Founding Members",
+          "both": "A free intro class and Founding Members"
+        };
+        var target = aliases[wanted] || interestParam.trim();
+        for (var oi = 0; oi < select.options.length; oi++) {
+          var label = (select.options[oi].value || select.options[oi].text).trim();
+          var slug = label.toLowerCase().replace(/[\s_]+/g, "-");
+          if (label === target || slug === wanted || label.toLowerCase() === interestParam.trim().toLowerCase()) {
+            select.selectedIndex = oi;
+            break;
+          }
+        }
+      }
+    }
+
     var host = location.hostname;
     var LIVE = /(^|\.)eclipsetaekwondo\.com$/.test(host);
     var LOCAL = host === "localhost" || host === "127.0.0.1";
