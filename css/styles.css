@@ -414,3 +414,42 @@ a.hero-tag:hover b{color:#FFC329}
 .fm-note{margin:1rem 0 0;font:700 .95rem/1.4 var(--display)}
 .fm-area{margin:1.25rem 0 0;color:var(--text-2);font-size:1rem;max-width:46rem}
 .fm-page .visit div{padding:1rem 1.05rem}
+
+
+/* Founding Members page: primary CTA affordance and photo placeholder
+   Swap the photo later at assets/founding-members-placeholder.png (keep this filename, or update the img src). */
+.fm-hero{display:grid;gap:1.35rem;align-items:center}
+@media (min-width:900px){.fm-hero{grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}}
+.fm-photo{margin:0;border-radius:10px;overflow:hidden;background:var(--black);border:1px solid rgba(245,179,1,.4);aspect-ratio:16/9;max-width:100%}
+.fm-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+@media (max-width:899px){
+  .fm-hero{display:flex;flex-direction:column;gap:1.15rem}
+  .fm-hero-copy{order:1}
+  .fm-photo{order:2;max-height:11.25rem}
+}
+.fm-cta-wrap{margin-top:1.25rem}
+.fm-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:.7rem;
+  min-height:52px;padding:1.05rem 1.85rem;border:0;border-radius:10px;
+  background:#F5B301;color:#111111;
+  font:700 1.05rem/1.2 var(--display);letter-spacing:.01em;text-decoration:none;cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,.32);
+  transition:background .15s ease,transform .15s ease,box-shadow .15s ease;
+}
+.fm-cta-arrow{flex-shrink:0;width:1.15em;height:1.15em}
+.fm-cta:hover{background:#D4A017;color:#111111;transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.38)}
+.fm-cta:active{transform:translateY(0);box-shadow:0 4px 12px rgba(0,0,0,.28)}
+.fm-cta:focus-visible{outline:3px solid var(--white);outline-offset:3px;box-shadow:0 0 0 6px #111111}
+.fm-cta-note{margin:.55rem 0 0;font:600 .85rem/1.35 var(--display);color:#D8D0C0}
+.fm-page .cta-band{background:var(--black);border-block:1px solid rgba(245,179,1,.35)}
+.fm-page .cta-band h2{color:var(--white)}
+.fm-page .cta-band p{color:#E6E6E6}
+.fm-page .cta-band .fm-cta-wrap{margin-top:0}
+@media (max-width:639px){
+  .fm-cta-wrap .fm-cta,.fm-hero .fm-cta{width:100%}
+}
+.mobile-bar .fm-cta{flex:1;width:100%;min-height:48px;padding:.95rem 1rem}
+@media (prefers-reduced-motion:reduce){
+  .fm-cta{transition:none}
+  .fm-cta:hover,.fm-cta:active{transform:none}
+}
