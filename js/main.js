@@ -1,19 +1,40 @@
 (function () {
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.querySelector(".nav");
+  var moreWrap = document.querySelector(".nav-item.has-sub");
+  var moreBtn = document.querySelector(".nav-more-btn");
+  var isDesktopNav = function () {
+    return window.matchMedia("(min-width: 961px)").matches;
+  };
+  var setMore = function (open) {
+    if (!moreWrap || !moreBtn) return;
+    moreWrap.classList.toggle("is-open", open);
+    moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  var closeMore = function () { setMore(false); };
+
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (!open) closeMore();
     });
     var closeMenu = function () {
       nav.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Open menu");
+      closeMore();
     };
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      if (e.key !== "Escape") return;
+      if (moreBtn && moreBtn.getAttribute("aria-expanded") === "true") {
+        closeMore();
+        moreBtn.focus();
+        e.preventDefault();
+        return;
+      }
+      if (nav.classList.contains("is-open")) {
         closeMenu();
         toggle.focus();
       }
@@ -21,6 +42,34 @@
     nav.addEventListener("click", function (e) {
       var link = e.target.closest("a");
       if (link && nav.classList.contains("is-open")) closeMenu();
+    });
+  }
+
+  if (moreWrap && moreBtn) {
+    moreBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setMore(moreBtn.getAttribute("aria-expanded") !== "true");
+    });
+    moreWrap.addEventListener("mouseenter", function () {
+      if (isDesktopNav()) setMore(true);
+    });
+    moreWrap.addEventListener("mouseleave", function () {
+      if (isDesktopNav()) setMore(false);
+    });
+    moreWrap.addEventListener("focusin", function () {
+      if (isDesktopNav()) setMore(true);
+    });
+    moreWrap.addEventListener("focusout", function (e) {
+      if (isDesktopNav() && !moreWrap.contains(e.relatedTarget)) setMore(false);
+    });
+    document.addEventListener("click", function (e) {
+      if (moreBtn.getAttribute("aria-expanded") === "true" && !moreWrap.contains(e.target)) {
+        closeMore();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (!isDesktopNav() && !nav.classList.contains("is-open")) closeMore();
     });
   }
 

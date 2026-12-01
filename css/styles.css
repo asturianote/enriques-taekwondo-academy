@@ -62,6 +62,24 @@ p{margin:0 0 1em}
 .menu-toggle[aria-expanded="true"] span{background:transparent}
 .menu-toggle[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg)}
 .menu-toggle[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg)}
+.nav-item.has-sub{position:relative}
+.nav-more-btn{appearance:none;-webkit-appearance:none;background:none;border:0;padding:.35rem 0;margin:0;font:600 .78rem var(--display);text-transform:uppercase;letter-spacing:.1em;color:#F2F2F2;cursor:pointer;border-bottom:2px solid transparent}
+.nav-more-btn:hover,.nav-item.has-sub.is-open .nav-more-btn,.nav-item.has-sub:hover .nav-more-btn,.nav-item.has-sub:focus-within .nav-more-btn{color:var(--gold)}
+.nav-item.has-sub:has([aria-current="page"]) .nav-more-btn{color:var(--gold);border-bottom-color:var(--gold)}
+.nav-more-btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.nav-sub{display:none;list-style:none;margin:0;padding:.45rem 0;background:var(--black);border:1px solid #2A2A2A;border-top:3px solid var(--gold);min-width:16.5rem;z-index:60}
+.nav-sub a{display:block;padding:.65rem 1.1rem;border-bottom:0;letter-spacing:.08em}
+.nav-item.has-sub:hover .nav-sub,
+.nav-item.has-sub:focus-within .nav-sub,
+.nav-item.has-sub.is-open .nav-sub{display:block}
+@media (min-width:961px){
+  .nav-sub{position:absolute;top:calc(100% + .45rem);right:0;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+  .nav-item.has-sub:has([aria-current="page"]) .nav-more-btn{border-bottom-color:var(--gold)}
+}
+@media (min-width:961px) and (max-width:1180px){
+  .nav{gap:1.05rem}
+  .nav a.btn{padding:.8rem .9rem}
+}
 @media (max-width:960px){
   .menu-toggle{display:block}
   .brand img{height:44px}
@@ -70,7 +88,19 @@ p{margin:0 0 1em}
   .nav a{padding:.95rem 0;border-bottom:1px solid #2A2A2A;font-size:.85rem}
   .nav a[aria-current="page"]{border-bottom-color:#2A2A2A}
   .nav a.btn{margin-top:1rem;border:0}
+  .nav-item.has-sub{border-bottom:1px solid #2A2A2A}
+  .nav-more-btn{display:flex;width:100%;text-align:left;padding:.95rem 0;font-size:.85rem;border-bottom:0;justify-content:space-between;align-items:center}
+  .nav-more-btn::after{content:"";width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:.2rem;transition:transform .15s}
+  .nav-item.has-sub.is-open .nav-more-btn::after{transform:rotate(-135deg);margin-top:.25rem}
+  .nav-item.has-sub:hover .nav-sub,
+  .nav-item.has-sub:focus-within .nav-sub{display:none}
+  .nav-item.has-sub.is-open .nav-sub{display:block}
+  .nav-sub{position:static;border:0;border-top:0;padding:0 0 .5rem 0;min-width:0;background:transparent}
+  .nav-sub a{padding:.7rem 0 .7rem 1rem;border-bottom:1px solid #2A2A2A;font-size:.82rem}
+  .nav-sub li:last-child a{border-bottom:0}
+  .nav-item.has-sub:has([aria-current="page"]) .nav-more-btn{border-bottom:0}
 }
+#advanced-programs,#day-camps,#birthday-parties{scroll-margin-top:5.5rem}
 
 /* Belt stripe (white · yellow · green · blue · red · black) */
 .belt-bar{display:grid;grid-template-columns:repeat(6,1fr);height:8px}
@@ -137,6 +167,8 @@ p{margin:0 0 1em}
 .tiles{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .tile{display:block;background:var(--black);color:var(--white);text-decoration:none;padding:1.15rem 1.2rem 1.25rem;border-top:5px solid var(--gold);transition:transform .15s}
 .tile:hover{transform:translateY(-2px);color:var(--white)}
+.prog-more{margin:1rem 0 0;font-size:.95rem;color:var(--text-2)}
+.prog-more a{font-weight:700}
 .tile b{display:block;font:700 1.02rem var(--display)}
 .tile small{display:block;font:700 .7rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:.3rem}
 .t-white{border-top-color:var(--belt-white)}.t-yellow{border-top-color:var(--belt-yellow)}.t-green{border-top-color:var(--belt-green)}
@@ -228,6 +260,19 @@ p{margin:0 0 1em}
 @media (min-width:760px){.prog .go{padding:0 1.6rem 0 0}}
 .p-white{border-top-color:#CFC8B8}.p-yellow{border-top-color:var(--belt-yellow)}.p-green{border-top-color:var(--belt-green)}.p-blue{border-top-color:var(--belt-blue)}
 .p-red{border-top-color:var(--belt-red)}.p-black{border-top-color:var(--black)}.p-orange{border-top-color:var(--orange)}
+
+
+/* Additional opportunities (secondary to the three age-group programs) */
+.addl{background:var(--black);color:var(--white);padding:clamp(2.25rem,5vw,3.25rem) 0}
+.addl .section-head{margin-bottom:1.25rem;max-width:40rem}
+.addl h2{color:var(--white);font-size:clamp(1.2rem,2.2vw,1.55rem)}
+.addl-list{display:grid;gap:.75rem;list-style:none;margin:0;padding:0}
+@media (min-width:700px){.addl-list{grid-template-columns:repeat(3,1fr)}}
+.addl-item{background:#1A1A1A;border:0;border-left:3px solid var(--gold);padding:.85rem 1rem}
+.addl-item h3{color:var(--white);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .3rem;font-weight:700}
+.addl-item p{color:#C8C8C8;font-size:.9rem;margin:0;line-height:1.45}
+.prog .days-line a{color:var(--kicker-light);text-decoration:underline;text-underline-offset:2px}
+.prog .days-line a:hover{color:var(--black)}
 
 /* Schedule */
 .sched-wrap{display:grid;gap:2rem;align-items:start}
