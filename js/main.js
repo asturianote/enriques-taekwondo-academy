@@ -6,12 +6,27 @@
   var isDesktopNav = function () {
     return window.matchMedia("(min-width: 961px)").matches;
   };
+  var moreCloseTimer = null;
+  var cancelMoreClose = function () {
+    if (moreCloseTimer) {
+      clearTimeout(moreCloseTimer);
+      moreCloseTimer = null;
+    }
+  };
   var setMore = function (open) {
     if (!moreWrap || !moreBtn) return;
+    if (!open) cancelMoreClose();
     moreWrap.classList.toggle("is-open", open);
     moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
   };
   var closeMore = function () { setMore(false); };
+  var scheduleMoreClose = function () {
+    cancelMoreClose();
+    moreCloseTimer = setTimeout(function () {
+      moreCloseTimer = null;
+      setMore(false);
+    }, 250);
+  };
 
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
@@ -52,13 +67,17 @@
       setMore(moreBtn.getAttribute("aria-expanded") !== "true");
     });
     moreWrap.addEventListener("mouseenter", function () {
-      if (isDesktopNav()) setMore(true);
+      if (!isDesktopNav()) return;
+      cancelMoreClose();
+      setMore(true);
     });
     moreWrap.addEventListener("mouseleave", function () {
-      if (isDesktopNav()) setMore(false);
+      if (isDesktopNav()) scheduleMoreClose();
     });
     moreWrap.addEventListener("focusin", function () {
-      if (isDesktopNav()) setMore(true);
+      if (!isDesktopNav()) return;
+      cancelMoreClose();
+      setMore(true);
     });
     moreWrap.addEventListener("focusout", function (e) {
       if (isDesktopNav() && !moreWrap.contains(e.relatedTarget)) setMore(false);
