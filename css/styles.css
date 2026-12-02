@@ -73,10 +73,14 @@ p{margin:0 0 1em}
 .nav-item.has-sub:focus-within .nav-sub,
 .nav-item.has-sub.is-open .nav-sub{display:block}
 @media (min-width:961px){
-  /* Flush to the trigger; padding-top is an invisible hover bridge so the
-     pointer never leaves .has-sub on the way down into the list. */
-  .nav-sub{position:absolute;top:100%;right:0;margin:0;padding:.5rem 0 0;background:transparent;border:0;box-shadow:none}
-  .nav-sub::before{content:"";position:absolute;top:.5rem;left:0;right:0;bottom:0;background:var(--black);border:1px solid #2A2A2A;border-top:3px solid var(--gold);box-shadow:0 12px 28px rgba(0,0,0,.35);z-index:0}
+  /* Stretch the wrapper to the full header height so the menu can sit flush
+     under the gold bar, and fill the small gap to the left of More so a
+     diagonal path down onto the list never leaves :hover. */
+  .nav-item.has-sub{align-self:stretch;display:flex;align-items:center}
+  .nav-item.has-sub::after{content:"";position:absolute;top:0;bottom:0;left:-1.25rem;right:0}
+  .nav-more-btn{position:relative;z-index:1}
+  .nav-sub{position:absolute;top:calc(100% - 8px);right:0;margin:0;padding:8px 0 0;background:transparent;border:0;box-shadow:none}
+  .nav-sub::before{content:"";position:absolute;top:8px;left:0;right:0;bottom:0;background:var(--black);border:1px solid #2A2A2A;border-top:3px solid var(--gold);box-shadow:0 12px 28px rgba(0,0,0,.35);z-index:0}
   .nav-sub li{position:relative;z-index:1}
   .nav-item.has-sub:has([aria-current="page"]) .nav-more-btn{border-bottom-color:var(--gold)}
 }

@@ -25,7 +25,7 @@
     moreCloseTimer = setTimeout(function () {
       moreCloseTimer = null;
       setMore(false);
-    }, 250);
+    }, 300);
   };
 
   if (toggle && nav) {
