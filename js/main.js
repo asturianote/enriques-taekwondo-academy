@@ -110,7 +110,13 @@
         "founders": { interest: "Founding Members", looking: "Founding Members info" },
         "both": { interest: "A free intro class and Founding Members", looking: "A free intro class and Founding Members info" },
         "a-free-intro-class": { interest: "A free intro class", looking: "A free intro class" },
-        "intro": { interest: "A free intro class", looking: "A free intro class" }
+        "intro": { interest: "A free intro class", looking: "A free intro class" },
+        "birthday-party": { interest: "Birthday Party", looking: "Birthday party info" },
+        "birthday-parties": { interest: "Birthday Party", looking: "Birthday party info" },
+        "birthday": { interest: "Birthday Party", looking: "Birthday party info" },
+        "day-camps": { interest: "Day Camps", looking: "Day camps info" },
+        "day-camp": { interest: "Day Camps", looking: "Day camps info" },
+        "camps": { interest: "Day Camps", looking: "Day camps info" }
       };
       var mapped = aliases[wanted];
       if (mapped) {
