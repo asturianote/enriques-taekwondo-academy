@@ -298,16 +298,6 @@ a.addl-item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .pillars .quote{margin:1.5rem 0 1.75rem}
 .section-cream .quote{margin:0 0 1.25rem}
 .wrap.split + .wrap .quote{margin:1.75rem 0 0}
-.addl .quote{margin:0;max-width:none;padding:.15rem 0 .15rem 1.15rem}
-.addl .quote blockquote p{color:#E6E6E6}
-.addl .quote figcaption{color:var(--gold)}
-@media (min-width:700px){
-  .addl-list.has-quote{grid-template-columns:1fr 1fr;grid-template-areas:"adv adv" "quote quote" "bday camp"}
-  .addl-list.has-quote #advanced-programs{grid-area:adv}
-  .addl-list.has-quote .addl-quote{grid-area:quote}
-  .addl-list.has-quote #birthday-parties{grid-area:bday}
-  .addl-list.has-quote #day-camps{grid-area:camp}
-}
 
 
 /* Schedule */
