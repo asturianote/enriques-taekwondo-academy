@@ -297,6 +297,7 @@ a.addl-item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .quote figcaption{margin-top:.75rem;font:700 .78rem/1.3 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
 .pillars .quote{margin:1.5rem 0 1.75rem}
 .section-cream .quote{margin:0 0 1.25rem}
+.wrap.split + .wrap .quote{margin:1.75rem 0 0}
 .addl .quote{margin:0;max-width:none;padding:.15rem 0 .15rem 1.15rem}
 .addl .quote blockquote p{color:#E6E6E6}
 .addl .quote figcaption{color:var(--gold)}
