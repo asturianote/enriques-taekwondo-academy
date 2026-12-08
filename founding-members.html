@@ -10,6 +10,7 @@
   <meta property="og:title" content="Founding Members | Eclipse Taekwondo, Pembroke Pines, FL">
   <meta property="og:description" content="Join Eclipse Taekwondo as a Founding Member before we open in Pembroke Pines, FL. Lifetime perks for kids, teens and families in Pembroke Pines, FL.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Eclipse Taekwondo">
   <meta property="og:url" content="https://eclipsetaekwondo.com/founding-members">
   <meta property="og:image" content="https://eclipsetaekwondo.com/assets/og-image.jpg">
   <meta name="twitter:image" content="https://eclipsetaekwondo.com/assets/og-image.jpg">
@@ -24,13 +25,16 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "SportsActivityLocation"],
+        "@type": [
+          "Organization",
+          "SportsActivityLocation"
+        ],
         "@id": "https://eclipsetaekwondo.com/#organization",
         "name": "Eclipse Taekwondo",
         "url": "https://eclipsetaekwondo.com/",
         "logo": "https://eclipsetaekwondo.com/assets/logo-v-k.png",
         "email": "info@eclipsetaekwondo.com",
-        "telephone": "+19549980954",
+        "telephone": "+1-954-998-0954",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Pembroke Pines",
@@ -38,26 +42,62 @@
           "addressCountry": "US"
         },
         "areaServed": [
-          { "@type": "City", "name": "Pembroke Pines" },
-          { "@type": "City", "name": "Miramar" },
-          { "@type": "City", "name": "Weston" },
-          { "@type": "City", "name": "Southwest Ranches" },
-          { "@type": "City", "name": "Davie" },
-          { "@type": "City", "name": "Cooper City" },
-          { "@type": "AdministrativeArea", "name": "Broward County" }
+          {
+            "@type": "City",
+            "name": "Pembroke Pines"
+          },
+          {
+            "@type": "City",
+            "name": "Miramar"
+          },
+          {
+            "@type": "City",
+            "name": "Weston"
+          },
+          {
+            "@type": "City",
+            "name": "Southwest Ranches"
+          },
+          {
+            "@type": "City",
+            "name": "Davie"
+          },
+          {
+            "@type": "City",
+            "name": "Cooper City"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Broward County"
+          }
         ],
-        "sameAs": ["https://www.instagram.com/eclipse.taekwondo/"],
-        "founder": { "@id": "https://eclipsetaekwondo.com/#master-enrique-suarez" },
-        "employee": { "@id": "https://eclipsetaekwondo.com/#master-enrique-suarez" }
+        "sameAs": [
+          "https://www.instagram.com/eclipse.taekwondo/"
+        ],
+        "founder": {
+          "@id": "https://eclipsetaekwondo.com/#master-enrique-suarez"
+        },
+        "employee": {
+          "@id": "https://eclipsetaekwondo.com/#master-enrique-suarez"
+        },
+        "image": [
+          "https://eclipsetaekwondo.com/assets/og-image.jpg",
+          "https://eclipsetaekwondo.com/assets/img/group.jpg"
+        ]
       },
       {
         "@type": "Person",
         "@id": "https://eclipsetaekwondo.com/#master-enrique-suarez",
         "name": "Enrique Suarez",
         "honorificPrefix": "Master",
-        "jobTitle": "Head Instructor",
-        "affiliation": { "@id": "https://eclipsetaekwondo.com/#organization" },
-        "description": "Head instructor at Eclipse Taekwondo."
+        "jobTitle": [
+          "Founder",
+          "Head Instructor"
+        ],
+        "description": "Head instructor at Eclipse Taekwondo.",
+        "worksFor": {
+          "@id": "https://eclipsetaekwondo.com/#organization"
+        }
       },
       {
         "@type": "WebPage",
@@ -65,17 +105,35 @@
         "url": "https://eclipsetaekwondo.com/founding-members",
         "name": "Founding Members | Eclipse Taekwondo, Pembroke Pines, FL",
         "description": "Join Eclipse Taekwondo as a Founding Member before we open in Pembroke Pines, FL. Lifetime perks for kids, teens and families in Pembroke Pines, FL.",
-        "isPartOf": { "@id": "https://eclipsetaekwondo.com/#organization" },
-        "about": { "@id": "https://eclipsetaekwondo.com/#organization" },
-        "breadcrumb": { "@id": "https://eclipsetaekwondo.com/founding-members#breadcrumb" },
-        "mainEntity": { "@id": "https://eclipsetaekwondo.com/founding-members#faq" }
+        "isPartOf": {
+          "@id": "https://eclipsetaekwondo.com/#organization"
+        },
+        "about": {
+          "@id": "https://eclipsetaekwondo.com/#organization"
+        },
+        "breadcrumb": {
+          "@id": "https://eclipsetaekwondo.com/founding-members#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://eclipsetaekwondo.com/founding-members#faq"
+        }
       },
       {
         "@type": "BreadcrumbList",
         "@id": "https://eclipsetaekwondo.com/founding-members#breadcrumb",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://eclipsetaekwondo.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Founding Members", "item": "https://eclipsetaekwondo.com/founding-members" }
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://eclipsetaekwondo.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Founding Members",
+            "item": "https://eclipsetaekwondo.com/founding-members"
+          }
         ]
       },
       {
@@ -85,22 +143,34 @@
           {
             "@type": "Question",
             "name": "What is a Founding Member?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A Founding Member is a family who joins before our spring 2027 opening in Pembroke Pines. Member perks last as long as you stay enrolled." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Founding Member is a family who joins before our spring 2027 opening in Pembroke Pines. Member perks last as long as you stay enrolled."
+            }
           },
           {
             "@type": "Question",
             "name": "When does Eclipse open?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Eclipse Taekwondo is opening in spring 2027 in Pembroke Pines. Founding Members hear the opening date first." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Eclipse Taekwondo is opening in spring 2027 in Pembroke Pines. Founding Members hear the opening date first."
+            }
           },
           {
             "@type": "Question",
             "name": "What age can my child start?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Children can start at age 4 in Little Warriors. Older kids, teens, adults and families are welcome, and no experience is needed." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Children can start at age 4 in Little Warriors. Older kids, teens, adults and families are welcome, and no experience is needed."
+            }
           },
           {
             "@type": "Question",
             "name": "How do I become a Founding Member?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Fill out the contact form on this website. We will reach out with the details and add you to our Founding Members list." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fill out the contact form on this website. We will reach out with the details and add you to our Founding Members list."
+            }
           }
         ]
       }

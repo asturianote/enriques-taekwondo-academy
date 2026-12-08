@@ -9,6 +9,7 @@
   <meta property="og:title" content="About Eclipse Taekwondo | Pembroke Pines, FL">
   <meta property="og:description" content="About Eclipse Taekwondo in Pembroke Pines, FL: our mission, what classes are like, programs for every age, and classes in English and Spanish.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Eclipse Taekwondo">
   <meta property="og:image" content="https://eclipsetaekwondo.com/assets/og-image.jpg">
   <meta name="twitter:image" content="https://eclipsetaekwondo.com/assets/og-image.jpg">
   <link rel="icon" href="assets/favicon-64.png" type="image/png">
@@ -23,30 +24,76 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "SportsActivityLocation"],
+        "@type": [
+          "Organization",
+          "SportsActivityLocation"
+        ],
         "@id": "https://eclipsetaekwondo.com/#organization",
         "name": "Eclipse Taekwondo",
         "url": "https://eclipsetaekwondo.com/",
         "logo": "https://eclipsetaekwondo.com/assets/logo-v-k.png",
         "email": "info@eclipsetaekwondo.com",
-        "telephone": "+19549980954",
+        "telephone": "+1-954-998-0954",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Pembroke Pines",
           "addressRegion": "FL",
           "addressCountry": "US"
         },
-        "areaServed": "Pembroke Pines, Florida",
-        "founder": { "@id": "https://eclipsetaekwondo.com/#master-enrique-suarez" }
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Pembroke Pines"
+          },
+          {
+            "@type": "City",
+            "name": "Miramar"
+          },
+          {
+            "@type": "City",
+            "name": "Weston"
+          },
+          {
+            "@type": "City",
+            "name": "Southwest Ranches"
+          },
+          {
+            "@type": "City",
+            "name": "Davie"
+          },
+          {
+            "@type": "City",
+            "name": "Cooper City"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Broward County"
+          }
+        ],
+        "founder": {
+          "@id": "https://eclipsetaekwondo.com/#master-enrique-suarez"
+        },
+        "image": [
+          "https://eclipsetaekwondo.com/assets/og-image.jpg",
+          "https://eclipsetaekwondo.com/assets/img/group.jpg"
+        ],
+        "sameAs": [
+          "https://www.instagram.com/eclipse.taekwondo/"
+        ]
       },
       {
         "@type": "Person",
         "@id": "https://eclipsetaekwondo.com/#master-enrique-suarez",
         "name": "Enrique Suarez",
         "honorificPrefix": "Master",
-        "jobTitle": "Head Instructor",
-        "affiliation": { "@id": "https://eclipsetaekwondo.com/#organization" },
-        "description": "Head instructor at Eclipse Taekwondo."
+        "jobTitle": [
+          "Founder",
+          "Head Instructor"
+        ],
+        "description": "Head instructor at Eclipse Taekwondo.",
+        "worksFor": {
+          "@id": "https://eclipsetaekwondo.com/#organization"
+        }
       },
       {
         "@type": "WebPage",
@@ -54,8 +101,12 @@
         "url": "https://eclipsetaekwondo.com/about",
         "name": "About Eclipse Taekwondo | Pembroke Pines, FL",
         "description": "About Eclipse Taekwondo in Pembroke Pines, FL: our mission, what classes are like, programs for every age, and classes in English and Spanish.",
-        "isPartOf": { "@id": "https://eclipsetaekwondo.com/#organization" },
-        "about": { "@id": "https://eclipsetaekwondo.com/#organization" }
+        "isPartOf": {
+          "@id": "https://eclipsetaekwondo.com/#organization"
+        },
+        "about": {
+          "@id": "https://eclipsetaekwondo.com/#organization"
+        }
       }
     ]
   }
