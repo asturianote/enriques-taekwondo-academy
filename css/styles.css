@@ -631,3 +631,25 @@ body.thank-you-page .mobile-bar{display:none}
 .site-footer .social-link:hover{background:#F5B301;color:#111111}
 .site-footer .social-link:focus-visible{outline:3px solid #F5B301;outline-offset:3px}
 .social-link svg{display:block}
+
+/* Footer columns: social icons sit centered at the bottom of Explore and Find us */
+.footer-col{display:flex;flex-direction:column}
+.footer-col .footer-social{margin-top:auto;padding-top:1.1rem;justify-content:center}
+@media (max-width:480px){
+  .site-footer{padding:1.6rem 0 5.2rem}
+  .footer-grid{gap:1.1rem;justify-items:center;text-align:center}
+  .footer-explore{display:none}
+  .footer-logo{width:130px}
+  .footer-brand{text-align:center}
+  .footer-col{align-items:center;width:100%}
+  .footer-col .footer-social{padding-top:.8rem}
+  .site-footer h2{margin-bottom:.5rem}
+  .site-footer ul:not(.footer-social){gap:.3rem}
+  .footer-base{margin-top:1.1rem;padding-top:.8rem;justify-content:center;text-align:center;gap:.3rem}
+  .footer-base .brandline{display:none}
+  .footer-legal{flex-basis:auto;justify-content:center}
+}
+@media (max-width:480px){
+  .site-footer .footer-extra{display:none}
+  .site-footer{padding-top:1.3rem}
+}
