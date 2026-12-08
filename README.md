@@ -1,7 +1,7 @@
 # Eclipse Taekwondo — website
 
-Static website for **Eclipse Taekwondo**, the Taekwondo school led by Master Enrique Suarez
-(Kukkiwon 4th Dan), opening in 2027 in Pembroke Pines, Florida.
+Static website for **Eclipse Taekwondo**, the Taekwondo school led by Master Enrique Suarez,
+opening in 2027 in Pembroke Pines, Florida.
 
 Plain HTML/CSS/JS with no build step. All links are relative, so the site works on GitHub Pages
 (project sub-path), on any static host, or straight from the file system. Mobile-first and responsive.
