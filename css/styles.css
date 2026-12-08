@@ -625,3 +625,9 @@ body.thank-you-page .mobile-bar{display:none}
   .form .form-actions .fm-cta{padding-left:.6rem;padding-right:.6rem;gap:.4rem}
   .form .form-actions .fm-cta-back{padding-left:.9rem;padding-right:.9rem}
 }
+/* Footer social icons (gold on black). Add more <li><a class="social-link"> items for other networks. */
+.footer-social{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.site-footer .social-link{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid #D4A017;border-radius:50%;color:#F5B301;transition:background .15s,color .15s}
+.site-footer .social-link:hover{background:#F5B301;color:#111111}
+.site-footer .social-link:focus-visible{outline:3px solid #F5B301;outline-offset:3px}
+.social-link svg{display:block}
