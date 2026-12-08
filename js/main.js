@@ -1,33 +1,49 @@
 (function () {
   // BOOKING_URLS: Google Calendar appointment booking links, one per age group.
-  // Leave each value empty until the real link exists; an empty link keeps its
-  // "Pick your free class time" button hidden. Do not put placeholder URLs here.
-  // Question 1 on the contact form decides which link shows:
+  // There is currently ONE booking page for all groups, so all three keys use it.
+  // An empty value keeps that group's times and button hidden. Do not put placeholder URLs here.
+  // Question 1 on the contact form decides which group's times are shown:
   //   My child (4-6) -> little-warriors, My child (6-12) -> kids,
   //   My teen / Me (adult) -> teens-adults, Our family / Someone else -> every group.
   var BOOKING_URLS = {
-    "little-warriors": "",
-    "kids": "",
-    "teens-adults": ""
+    "little-warriors": "https://calendar.app.google/qV66WvXR5zKGtiyd9",
+    "kids": "https://calendar.app.google/qV66WvXR5zKGtiyd9",
+    "teens-adults": "https://calendar.app.google/qV66WvXR5zKGtiyd9"
   };
   var BOOKING_GROUP = { "child-4-6": "little-warriors", "child-6-12": "kids", "teen": "teens-adults", "adult": "teens-adults" };
   var applyBooking = function (forValue) {
     var slots = document.querySelectorAll("[data-booking]");
     for (var s = 0; s < slots.length; s++) {
-      var links = slots[s].querySelectorAll("[data-booking-link]");
+      var items = slots[s].querySelectorAll("[data-booking-group]");
+      var link = slots[s].querySelector("[data-booking-link]");
       var only = BOOKING_GROUP[forValue] || "";
       var shown = [];
-      for (var k = 0; k < links.length; k++) {
-        var key = links[k].getAttribute("data-booking-link");
-        var url = BOOKING_URLS[key] || "";
-        var ok = /^https:\/\//.test(url) && (!only || only === key);
-        links[k].hidden = !ok;
-        if (ok) { links[k].href = url; shown.push(links[k]); }
+      var keys = [];
+      for (var k = 0; k < items.length; k++) {
+        var key = items[k].getAttribute("data-booking-group");
+        var has = /^https:\/\//.test(BOOKING_URLS[key] || "");
+        if (has) keys.push(key);
+        var ok = has && (!only || only === key);
+        items[k].hidden = !ok;
+        if (ok) shown.push(key);
       }
-      for (var m = 0; m < shown.length; m++) {
-        shown[m].textContent = shown.length > 1 ? shown[m].getAttribute("data-multi-label") : "Pick your free class time";
+      // When the visitor's group is unknown (nothing saved, e.g. the thank-you page after a request that
+      // skipped question 1), show the times of every group as a reference and only link a shared page.
+      if (!only && !forValue) {
+        for (var r = 0; r < items.length; r++) items[r].hidden = false;
       }
-      slots[s].hidden = shown.length === 0;
+      var url = "";
+      var pool = shown.length ? shown : keys;
+      for (var u = 0; u < pool.length; u++) {
+        // Groups share one booking page; use it as long as every group points to the same page.
+        if (u === 0) url = BOOKING_URLS[pool[u]];
+        else if (url !== BOOKING_URLS[pool[u]]) url = "";
+      }
+      if (link) {
+        link.hidden = !url;
+        if (url) link.href = url;
+      }
+      slots[s].hidden = !url;
     }
   };
   var savedFor = "";

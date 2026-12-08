@@ -156,14 +156,17 @@
               </div>
               <div class="turnstile-slot" id="turnstile-slot"></div>
 
-              <!-- BOOKING SLOT (final step). Every link stays hidden until its URL in BOOKING_URLS (js/main.js) is set. -->
+              <!-- BOOKING SLOT. Hidden until a URL is set in BOOKING_URLS (js/main.js). One Google Calendar page for all groups, so each block first
+                   shows the visitor's group and its class start times (from the schedule page), then one button. -->
               <div class="booking-slot" data-booking hidden>
                 <h3>Prefer to choose your own time?</h3>
-                <div class="booking-links">
-                  <a class="fm-cta-back" data-booking-link="little-warriors" data-multi-label="Pick your free class time (ages 4&ndash;6)" href="#" rel="noopener" hidden>Pick your free class time</a>
-                  <a class="fm-cta-back" data-booking-link="kids" data-multi-label="Pick your free class time (ages 6&ndash;12)" href="#" rel="noopener" hidden>Pick your free class time</a>
-                  <a class="fm-cta-back" data-booking-link="teens-adults" data-multi-label="Pick your free class time (teens &amp; adults)" href="#" rel="noopener" hidden>Pick your free class time</a>
-                </div>
+                <p class="booking-intro">Please choose a time from the list for your group when the calendar opens:</p>
+                <ul class="booking-times">
+                  <li data-booking-group="little-warriors"><b>Little Warriors (ages 4&ndash;6):</b> Mon, Wed &amp; Fri at 4:00 PM</li>
+                  <li data-booking-group="kids"><b>Kids (white &amp; yellow belts):</b> Mon 4:45, Tue 4:00, Wed 4:45 &amp; Thu 4:00 PM</li>
+                  <li data-booking-group="teens-adults"><b>Teens &amp; Adults:</b> Mon, Tue, Wed &amp; Fri at 7:45 PM</li>
+                </ul>
+                <a class="fm-cta-back" data-booking-link href="#" target="_blank" rel="noopener" aria-label="Pick your free class time: choose a time from the list for your group (opens Google Calendar in a new tab)">Pick your free class time</a>
               </div>
               <!-- END BOOKING SLOT -->
 
