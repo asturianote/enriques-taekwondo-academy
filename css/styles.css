@@ -676,3 +676,21 @@ body.thank-you-page .mobile-bar{display:none}
 .fm-callout a{font-weight:700;color:#111111;text-decoration:underline;text-decoration-color:#D4A017;text-decoration-thickness:2px;text-underline-offset:3px}
 .fm-callout a:hover{color:#6B5200}
 @media (max-width:480px){.fm-callout{margin:-1.25rem 0 1.75rem;padding:.75rem .9rem;gap:.6rem}.fm-callout p{font-size:.95rem}}
+
+/* Advanced Programs page: 4-card grid on desktop, tight stack on mobile */
+.adv-grid{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:640px){.adv-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.adv-grid{grid-template-columns:repeat(4,1fr)}}
+.adv-card{background:var(--white);border-top:5px solid var(--gold);border-radius:0 0 8px 8px;padding:1.2rem 1.2rem 1.3rem;box-shadow:0 1px 2px rgba(17,17,17,.06),0 8px 24px rgba(17,17,17,.06)}
+.adv-num{display:block;font:800 .8rem var(--display);letter-spacing:.1em;color:var(--kicker-light);margin-bottom:.35rem}
+.adv-card h2{font-size:1.2rem;margin:0 0 .45rem}
+.adv-card p{margin:0;font-size:.98rem;color:var(--text-2)}
+.adv-note{margin:1.25rem 0 0;font-size:.95rem;color:var(--text-2)}
+.adv-note a{font-weight:700}
+@media (max-width:639px){
+  .adv-grid{gap:.7rem}
+  .adv-card{display:grid;grid-template-columns:2.2rem 1fr;column-gap:.6rem;padding:.9rem 1rem 1rem}
+  .adv-num{margin:0;padding-top:.2rem}
+  .adv-card h2{font-size:1.08rem;margin-bottom:.25rem}
+  .adv-card p{grid-column:2;font-size:.93rem}
+}
