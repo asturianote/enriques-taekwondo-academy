@@ -61,6 +61,16 @@
         <h2>What happens next</h2>
         <p>We will review your message and get back to you shortly to talk about how Eclipse Taekwondo can fit your family.</p>
         <!-- Owner exception (Master Enrique): show the business Google Voice number on this confirmation page only. Do not add this number to other pages, headers, footers, meta, or structured data. This number may be a click-to-call link on this page and in the shared footer. Do not add any other phone number or email besides info@eclipsetaekwondo.com. -->
+        <!-- BOOKING SLOT (thank-you page). Every link stays hidden until its URL in BOOKING_URLS (js/main.js) is set. -->
+        <div class="booking-slot confirm-booking-slot" data-booking hidden>
+          <h3>Ready to pick your free class time?</h3>
+          <div class="booking-links">
+            <a class="fm-cta-back" data-booking-link="little-warriors" data-multi-label="Pick your free class time (ages 4&ndash;6)" href="#" rel="noopener" hidden>Pick your free class time</a>
+            <a class="fm-cta-back" data-booking-link="kids" data-multi-label="Pick your free class time (ages 6&ndash;12)" href="#" rel="noopener" hidden>Pick your free class time</a>
+            <a class="fm-cta-back" data-booking-link="teens-adults" data-multi-label="Pick your free class time (teens &amp; adults)" href="#" rel="noopener" hidden>Pick your free class time</a>
+          </div>
+        </div>
+        <!-- END BOOKING SLOT -->
         <p class="confirm-call">Want to speak right now? Call us at <a href="tel:+19549980954">(954) 998-0954</a>.</p>
         <p class="confirm-home"><a class="fm-cta" href="index.html">Back to the home page <svg class="fm-cta-arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h12m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
       </div>

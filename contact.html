@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book a Free Intro Class | Eclipse Taekwondo | Southwest Broward</title>
-  <meta name="description" content="Book a free intro Taekwondo class or register as a Founding Member for Eclipse Taekwondo in Southwest Broward. Online sign-up opens soon.">
+  <meta name="description" content="Book a free intro Taekwondo class for your child, teen or family at Eclipse Taekwondo in Southwest Broward. Build confidence, focus and fitness.">
   <meta name="theme-color" content="#111111">
   <meta property="og:title" content="Book a Free Intro Class | Eclipse Taekwondo | Southwest Broward">
-  <meta property="og:description" content="Book a free intro Taekwondo class or register as a Founding Member for Eclipse Taekwondo in Southwest Broward. Online sign-up opens soon.">
+  <meta property="og:description" content="Book a free intro Taekwondo class for your child, teen or family at Eclipse Taekwondo in Southwest Broward. Build confidence, focus and fitness.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://eclipsetaekwondo.com/assets/og-image.jpg">
   <meta name="twitter:image" content="https://eclipsetaekwondo.com/assets/og-image.jpg">
@@ -50,7 +50,7 @@
       <div class="wrap">
         <p class="kicker">Free intro class</p>
         <h1>Your first class<br><span class="gold">is on us.</span></h1>
-        <p class="lede">Tell us a little about who will train. Online sign-up opens soon, and Founding Members hear first.</p>
+        <p class="lede">Tell us who&rsquo;s training and what you&rsquo;d love to see grow, whether that&rsquo;s confidence, focus or fitness. We&rsquo;ll help you find the right class.</p>
       </div>
     </section>
     <div class="belt-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -58,42 +58,78 @@
     <section class="section section-cream" id="waitlist">
       <div class="wrap split" style="align-items:start">
         <div class="panel">
-          <h2 style="font-size:1.6rem">Book a class or ask about Founding Membership</h2>
-          <noscript><p class="form-help">Please enable JavaScript to send this form.</p></noscript>
+          <h2 style="font-size:1.6rem">Let&rsquo;s find the right first class</h2>
+          <noscript><p class="form-help">This form needs JavaScript for its security check. Prefer not to use it? Call us at <a href="tel:+19549980954">(954) 998-0954</a>.</p></noscript>
           <form id="trial-form" class="form" action="/api/contact" method="post" novalidate>
-            <p class="form-progress" id="form-progress" hidden>Step 1 of 2</p>
-            <input type="hidden" name="interest" id="f-interest" value="">
+            <div class="form-progress" id="form-progress" hidden>
+              <div class="progress-track" aria-hidden="true"><span class="progress-fill" id="progress-fill"></span></div>
+              <p class="sr-only" id="progress-live" role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+            <p class="form-context" id="form-context" hidden></p>
+            <input type="hidden" name="source" id="f-source" value="">
 
-            <fieldset class="form-step" data-step="1">
-              <legend class="form-step-title" tabindex="-1">About you</legend>
-              <div class="field">
-                <label for="f-name">Parent or student name</label>
-                <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-required="true">
-              </div>
-              <div class="field">
-                <fieldset>
-                  <legend>Who will train?</legend>
-                  <div class="pills">
-                    <label><input type="radio" name="group" value="little-warriors" required aria-required="true"><span>Ages 4&ndash;6</span></label>
-                    <label><input type="radio" name="group" value="kids"><span>Ages 6&ndash;12</span></label>
-                    <label><input type="radio" name="group" value="teen"><span>Teen</span></label>
-                    <label><input type="radio" name="group" value="adult"><span>Adult</span></label>
-                    <label><input type="radio" name="group" value="family"><span>Family</span></label>
-                    <label><input type="radio" name="group" value="other"><span>Other</span></label>
-                  </div>
-                </fieldset>
-              </div>
-              <div class="field">
-                <label for="f-looking">What are you looking for?</label>
-                <input id="f-looking" name="looking-for" type="text" maxlength="120" required aria-required="true" autocomplete="off">
-              </div>
-              <div class="form-actions form-step-nav">
-                <button type="button" class="fm-cta" data-form-next>Next <svg class="fm-cta-arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h12m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <!-- Question 1 -->
+            <fieldset class="form-step" data-step="who">
+              <legend class="form-step-title" tabindex="-1">Who&rsquo;s this for?</legend>
+              <div class="choices">
+                  <label class="choice"><input type="radio" name="for" value="child-4-6"><span>My child (4&ndash;6)</span></label>
+                  <label class="choice"><input type="radio" name="for" value="child-6-12"><span>My child (6&ndash;12)</span></label>
+                  <label class="choice"><input type="radio" name="for" value="teen"><span>My teen</span></label>
+                  <label class="choice"><input type="radio" name="for" value="adult"><span>Me (adult)</span></label>
+                  <label class="choice"><input type="radio" name="for" value="family"><span>Our family</span></label>
+                  <label class="choice"><input type="radio" name="for" value="other"><span>Someone else</span></label>
               </div>
             </fieldset>
 
-            <fieldset class="form-step" data-step="2">
-              <legend class="form-step-title" tabindex="-1">How can we reach you?</legend>
+            <!-- Question 2: goals adapt to question 1 (data-for on each option) -->
+            <fieldset class="form-step" data-step="goals">
+              <legend class="form-step-title" tabindex="-1" id="goals-title">What would you love to see grow?</legend>
+              <p class="form-hint">Choose any that fit. You can skip this if you&rsquo;re not sure.</p>
+              <div class="choices two" id="goals-list">
+                  <label class="choice" data-for="kid adult family other"><input type="checkbox" name="goals" value="Confidence"><span>Confidence</span></label>
+                  <label class="choice" data-for="kid family other"><input type="checkbox" name="goals" value="Focus and listening"><span>Focus and listening</span></label>
+                  <label class="choice" data-for="kid family other"><input type="checkbox" name="goals" value="Respect and behavior"><span>Respect and behavior</span></label>
+                  <label class="choice" data-for="kid"><input type="checkbox" name="goals" value="Fitness and coordination"><span>Fitness and coordination</span></label>
+                  <label class="choice" data-for="kid"><input type="checkbox" name="goals" value="Standing up to bullies"><span>Standing up to bullies</span></label>
+                  <label class="choice" data-for="kid"><input type="checkbox" name="goals" value="Making friends"><span>Making friends</span></label>
+                  <label class="choice" data-for="kid family other"><input type="checkbox" name="goals" value="Discipline and self-control"><span>Discipline and self-control</span></label>
+                  <label class="choice" data-for="adult family other"><input type="checkbox" name="goals" value="Fitness"><span>Fitness</span></label>
+                  <label class="choice" data-for="adult family other"><input type="checkbox" name="goals" value="Self-defense"><span>Self-defense</span></label>
+                  <label class="choice" data-for="adult family other"><input type="checkbox" name="goals" value="Stress relief"><span>Stress relief</span></label>
+                  <label class="choice" data-for="adult other"><input type="checkbox" name="goals" value="A new challenge"><span>A new challenge</span></label>
+                  <label class="choice" data-for="family"><input type="checkbox" name="goals" value="Time together as a family"><span>Time together as a family</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Question 3 (optional) -->
+            <fieldset class="form-step" data-step="exp">
+              <legend class="form-step-title" tabindex="-1" id="exp-title">Has anyone trained in martial arts before?</legend>
+              <p class="form-hint">Totally optional. No experience is needed.</p>
+              <div class="choices">
+                  <label class="choice"><input type="radio" name="experience" value="Never"><span>Never</span></label>
+                  <label class="choice"><input type="radio" name="experience" value="A little"><span>A little</span></label>
+                  <label class="choice"><input type="radio" name="experience" value="Yes"><span>Yes</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Question 4 -->
+            <fieldset class="form-step" data-step="days">
+              <legend class="form-step-title" tabindex="-1">Which days usually work best for your free intro class?</legend>
+              <p class="form-hint">Classes run Monday to Friday. Pick any that fit, and we&rsquo;ll help you plan your first class.</p>
+              <div class="choices two">
+                  <label class="choice"><input type="checkbox" name="days" value="Monday"><span>Monday</span></label>
+                  <label class="choice"><input type="checkbox" name="days" value="Tuesday"><span>Tuesday</span></label>
+                  <label class="choice"><input type="checkbox" name="days" value="Wednesday"><span>Wednesday</span></label>
+                  <label class="choice"><input type="checkbox" name="days" value="Thursday"><span>Thursday</span></label>
+                  <label class="choice"><input type="checkbox" name="days" value="Friday"><span>Friday</span></label>
+                  <label class="choice" data-exclusive="1"><input type="checkbox" name="days" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Question 5: contact, worded as the solution -->
+            <fieldset class="form-step" data-step="contact">
+              <legend class="form-step-title" tabindex="-1" id="contact-title">Where should we text you your free intro class details?</legend>
+              <p class="form-hint" id="contact-lede">We&rsquo;ll text or call to help set up your class. No spam.</p>
               <div class="field">
                 <label for="f-phone">Phone number</label>
                 <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-required="true">
@@ -101,6 +137,14 @@
               <div class="field">
                 <label for="f-contact">Email</label>
                 <input id="f-contact" name="email" type="email" autocomplete="email" maxlength="254" required aria-required="true">
+              </div>
+              <div class="field">
+                <label for="f-first">Your first name</label>
+                <input id="f-first" name="first-name" type="text" autocomplete="given-name" maxlength="60" required aria-required="true">
+              </div>
+              <div class="field">
+                <label for="f-last">Last name (optional)</label>
+                <input id="f-last" name="last-name" type="text" autocomplete="family-name" maxlength="60">
               </div>
               <div class="field">
                 <label for="f-msg">Anything else we should know? (optional)</label>
@@ -111,14 +155,27 @@
                 <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
               </div>
               <div class="turnstile-slot" id="turnstile-slot"></div>
-              <div class="form-actions">
-                <button type="button" class="fm-cta-back form-step-nav" data-form-back>Back</button>
-                <button class="fm-cta" type="submit">Send message <svg class="fm-cta-arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h12m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+              <!-- BOOKING SLOT (final step). Every link stays hidden until its URL in BOOKING_URLS (js/main.js) is set. -->
+              <div class="booking-slot" data-booking hidden>
+                <h3>Prefer to choose your own time?</h3>
+                <div class="booking-links">
+                  <a class="fm-cta-back" data-booking-link="little-warriors" data-multi-label="Pick your free class time (ages 4&ndash;6)" href="#" rel="noopener" hidden>Pick your free class time</a>
+                  <a class="fm-cta-back" data-booking-link="kids" data-multi-label="Pick your free class time (ages 6&ndash;12)" href="#" rel="noopener" hidden>Pick your free class time</a>
+                  <a class="fm-cta-back" data-booking-link="teens-adults" data-multi-label="Pick your free class time (teens &amp; adults)" href="#" rel="noopener" hidden>Pick your free class time</a>
+                </div>
               </div>
+              <!-- END BOOKING SLOT -->
+
+              <p class="form-privacy">By sending this form you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+              <p class="form-help">We will reach out shortly, usually within two days. This form is protected by Cloudflare Turnstile.</p>
             </fieldset>
 
-            <p class="form-privacy">By sending this form you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
-            <p class="form-help">We will reach out shortly, usually within two days. This form is protected by Cloudflare Turnstile.</p>
+            <div class="form-actions" id="form-actions">
+              <button type="button" class="fm-cta-back form-step-nav" data-form-back>Back</button>
+              <button type="button" class="fm-cta form-step-nav" data-form-next>Next <svg class="fm-cta-arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h12m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button class="fm-cta" type="submit" data-form-submit>Send my details <svg class="fm-cta-arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h12m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
             <p class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
           </form>
         </div>

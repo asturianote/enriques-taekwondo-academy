@@ -1,4 +1,39 @@
 (function () {
+  // BOOKING_URLS: Google Calendar appointment booking links, one per age group.
+  // Leave each value empty until the real link exists; an empty link keeps its
+  // "Pick your free class time" button hidden. Do not put placeholder URLs here.
+  // Question 1 on the contact form decides which link shows:
+  //   My child (4-6) -> little-warriors, My child (6-12) -> kids,
+  //   My teen / Me (adult) -> teens-adults, Our family / Someone else -> every group.
+  var BOOKING_URLS = {
+    "little-warriors": "",
+    "kids": "",
+    "teens-adults": ""
+  };
+  var BOOKING_GROUP = { "child-4-6": "little-warriors", "child-6-12": "kids", "teen": "teens-adults", "adult": "teens-adults" };
+  var applyBooking = function (forValue) {
+    var slots = document.querySelectorAll("[data-booking]");
+    for (var s = 0; s < slots.length; s++) {
+      var links = slots[s].querySelectorAll("[data-booking-link]");
+      var only = BOOKING_GROUP[forValue] || "";
+      var shown = [];
+      for (var k = 0; k < links.length; k++) {
+        var key = links[k].getAttribute("data-booking-link");
+        var url = BOOKING_URLS[key] || "";
+        var ok = /^https:\/\//.test(url) && (!only || only === key);
+        links[k].hidden = !ok;
+        if (ok) { links[k].href = url; shown.push(links[k]); }
+      }
+      for (var m = 0; m < shown.length; m++) {
+        shown[m].textContent = shown.length > 1 ? shown[m].getAttribute("data-multi-label") : "Pick your free class time";
+      }
+      slots[s].hidden = shown.length === 0;
+    }
+  };
+  var savedFor = "";
+  try { savedFor = sessionStorage.getItem("eclipse-for") || ""; } catch (e) {}
+  applyBooking(document.querySelector("#trial-form") ? "" : savedFor);
+
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.querySelector(".nav");
   var moreWrap = document.querySelector(".nav-item.has-sub");
@@ -95,151 +130,190 @@
   var yr = document.querySelectorAll("[data-year]");
   for (var i = 0; i < yr.length; i++) yr[i].textContent = new Date().getFullYear();
 
-  // Contact form: two-step intake, Cloudflare Turnstile, POST /api/contact.
+  // Contact form: one question per screen, Cloudflare Turnstile, POST /api/contact.
   // No email address or phone number is ever placed in this script.
   var form = document.querySelector("#trial-form");
   if (form) {
-    var interestParam = new URLSearchParams(location.search).get("interest");
-    var interestHidden = form.querySelector("#f-interest");
-    var lookingInput = form.querySelector("#f-looking");
-    if (interestParam && interestHidden) {
-      var wanted = interestParam.trim().toLowerCase().replace(/[\s_]+/g, "-");
-      var aliases = {
-        "founding-members": { interest: "Founding Members", looking: "Founding Members info" },
-        "founding-member": { interest: "Founding Members", looking: "Founding Members info" },
-        "founders": { interest: "Founding Members", looking: "Founding Members info" },
-        "both": { interest: "A free intro class and Founding Members", looking: "A free intro class and Founding Members info" },
-        "a-free-intro-class": { interest: "A free intro class", looking: "A free intro class" },
-        "intro": { interest: "A free intro class", looking: "A free intro class" },
-        "birthday-party": { interest: "Birthday Party", looking: "Birthday party info" },
-        "birthday-parties": { interest: "Birthday Party", looking: "Birthday party info" },
-        "birthday": { interest: "Birthday Party", looking: "Birthday party info" },
-        "day-camps": { interest: "Day Camps", looking: "Day camps info" },
-        "day-camp": { interest: "Day Camps", looking: "Day camps info" },
-        "camps": { interest: "Day Camps", looking: "Day camps info" }
-      };
-      var mapped = aliases[wanted];
-      if (mapped) {
-        interestHidden.value = mapped.interest;
-        if (lookingInput && !lookingInput.value) lookingInput.value = mapped.looking;
-      } else {
-        var raw = interestParam.trim().replace(/[-_]+/g, " ");
-        raw = raw.charAt(0).toUpperCase() + raw.slice(1);
-        interestHidden.value = raw.slice(0, 60);
-        if (lookingInput && !lookingInput.value) lookingInput.value = raw.slice(0, 120);
-      }
+    var params = new URLSearchParams(location.search);
+    var $ = function (sel) { return form.querySelector(sel); };
+    var $$ = function (sel) { return Array.prototype.slice.call(form.querySelectorAll(sel)); };
+
+    // Where the visitor came from. Carried silently; nothing about it is shown or pushed in the form.
+    var SOURCES = {
+      "founding-members": "Founding Members", "founding-member": "Founding Members", "founders": "Founding Members",
+      "birthday-party": "Birthday Party", "birthday-parties": "Birthday Party", "birthday": "Birthday Party",
+      "day-camps": "Day Camps", "day-camp": "Day Camps", "camps": "Day Camps",
+      "a-free-intro-class": "A free intro class", "intro": "A free intro class"
+    };
+    var sourceKey = (params.get("interest") || "").trim().toLowerCase().replace(/[\s_]+/g, "-");
+    var source = SOURCES[sourceKey] || "";
+    $("#f-source").value = source;
+
+    // Who it's for: ?for= from the Programs buttons preselects question 1.
+    var FOR_ALIASES = {
+      "child-4-6": "child-4-6", "little-warriors": "child-4-6", "4-6": "child-4-6",
+      "child-6-12": "child-6-12", "kids": "child-6-12", "6-12": "child-6-12",
+      "teen": "teen", "teens": "teen", "adult": "adult", "adults": "adult", "family": "family", "other": "other"
+    };
+    var forParam = FOR_ALIASES[(params.get("for") || "").trim().toLowerCase().replace(/[\s_]+/g, "-")];
+    if (forParam) {
+      var pre = $('input[name="for"][value="' + forParam + '"]');
+      if (pre) pre.checked = true;
     }
+
+    var GROUP_OF = { "child-4-6": "kid", "child-6-12": "kid", "teen": "kid", "adult": "adult", "family": "family", "other": "other" };
+    var WHOSE = { "child-4-6": "your child\u2019s", "child-6-12": "your child\u2019s", "teen": "your teen\u2019s", "adult": "your", "family": "your family\u2019s", "other": "their" };
+    var GOALS_TITLE = {
+      "child-4-6": "What would you love to see grow in your child?", "child-6-12": "What would you love to see grow in your child?",
+      "teen": "What would you love to see grow in your teen?", "adult": "What would you like to get out of training?",
+      "family": "What would you love to see grow in your family?", "other": "What would you love to see grow?"
+    };
+    var EXP_TITLE = {
+      "child-4-6": "Has your child trained in martial arts before?", "child-6-12": "Has your child trained in martial arts before?",
+      "teen": "Has your teen trained in martial arts before?", "adult": "Have you trained in martial arts before?",
+      "family": "Has anyone in your family trained in martial arts before?", "other": "Have they trained in martial arts before?"
+    };
+
+    // Which questions to ask. Birthday party and day camp links skip questions that would not fit.
+    var SKIP = { "Birthday Party": ["goals", "exp", "days"], "Day Camps": ["exp", "days"] };
+    var CONTEXT = { "Birthday Party": "Asking about a birthday party? Just a few quick questions.", "Day Camps": "Asking about day camps? Just a few quick questions." };
+    var skipKeys = SKIP[source] || [];
+    var all = $$(".form-step");
+    var steps = all.filter(function (f) { return skipKeys.indexOf(f.getAttribute("data-step")) === -1; });
+    all.forEach(function (f) {
+      if (steps.indexOf(f) === -1) {
+        f.hidden = true;
+        Array.prototype.forEach.call(f.querySelectorAll("input,textarea"), function (i) { i.disabled = true; });
+      }
+    });
+    var ctx = $("#form-context");
+    if (CONTEXT[source] && ctx) { ctx.textContent = CONTEXT[source]; ctx.hidden = false; }
 
     var host = location.hostname;
     var LIVE = /(^|\.)eclipsetaekwondo\.com$/.test(host);
     var LOCAL = host === "localhost" || host === "127.0.0.1";
     var SITEKEY = LIVE ? "0x4AAAAAAGBa5Rvd1bEqSKXz" : "1x00000000000000000000AA";
-    var status = form.querySelector(".form-status");
-    var help = form.querySelector(".form-help");
-    var btn = form.querySelector("button[type=submit]");
+    var status = $(".form-status");
+    var help = $(".form-help");
+    var btn = $("[data-form-submit]");
     var label = btn ? btn.innerHTML : "";
     var widgetId = null;
-    var turnstileLoaded = false;
+    var LIVE_LINK = '<a href="https://eclipsetaekwondo.com/contact">eclipsetaekwondo.com</a>';
     var say = function (msg, kind, asHtml) {
       if (!status) return;
       if (asHtml) status.innerHTML = msg; else status.textContent = msg;
       status.className = "form-status is-visible" + (kind ? " is-" + kind : "");
-      status.focus();
     };
     var clearStatus = function () {
       if (!status) return;
       status.textContent = "";
       status.className = "form-status";
     };
-    var LIVE_LINK = '<a href="https://eclipsetaekwondo.com/contact">eclipsetaekwondo.com</a>';
 
     // US phone: 10 digits, area code and exchange cannot start with 0 or 1.
-    // Accepts common US punctuation and an optional leading +1.
     var US_PHONE = /^\s*(?:\+?1[-.\s]*)?(?:\(?([2-9]\d{2})\)?[-.\s]*)([2-9]\d{2})[-.\s]*(\d{4})\s*$/;
-    var phoneInput = form.querySelector("#f-phone");
-    var isValidPhone = function (v) { return US_PHONE.test(String(v || "")); };
-    if (phoneInput) {
-      phoneInput.addEventListener("input", function () { phoneInput.setCustomValidity(""); });
-      phoneInput.addEventListener("blur", function () {
-        if (!phoneInput.value.trim()) return;
-        if (!isValidPhone(phoneInput.value)) {
-          phoneInput.setCustomValidity("Enter a 10-digit US phone number.");
-        } else {
-          phoneInput.setCustomValidity("");
-        }
+    var phoneInput = $("#f-phone");
+    var emailInput = $("#f-contact");
+    var firstInput = $("#f-first");
+
+    var currentFor = function () { var c = $('input[name="for"]:checked'); return c ? c.value : ""; };
+
+    // Adapt question wording and options to question 1.
+    var adapt = function () {
+      var f = currentFor();
+      var group = GROUP_OF[f] || "other";
+      $("#goals-title").textContent = GOALS_TITLE[f] || "What would you love to see grow?";
+      $("#exp-title").textContent = EXP_TITLE[f] || "Has anyone trained in martial arts before?";
+      $$("#goals-list .choice").forEach(function (lab) {
+        var show = f === "" || lab.getAttribute("data-for").split(" ").indexOf(group) !== -1;
+        lab.hidden = !show;
+        var input = lab.querySelector("input");
+        input.disabled = !show;
+        if (!show) input.checked = false;
       });
-    }
+      var goals = $$('input[name="goals"]:checked').map(function (i) { return i.value.toLowerCase(); }).slice(0, 2);
+      var title = $("#contact-title");
+      var lede = $("#contact-lede");
+      if (source === "Birthday Party") title.textContent = "Where should we text you birthday party details?";
+      else if (source === "Day Camps") title.textContent = "Where should we text you day camp details?";
+      else if (f === "other" || !f) title.textContent = "Where should we text you your free intro class details?";
+      else title.textContent = "Where should we text you " + WHOSE[f] + " free intro class details?";
+      if (goals.length && !skipKeys.length) lede.textContent = "We\u2019ll plan around what matters most to you: " + goals.join(" and ") + ". We\u2019ll text or call to set it up.";
+      else lede.textContent = "We\u2019ll text or call to help set up your class. No spam.";
+      applyBooking(f);
+    };
 
-    var progress = form.querySelector("#form-progress");
-    var step1Title = form.querySelector('[data-step="1"] .form-step-title');
-    var step2Title = form.querySelector('[data-step="2"] .form-step-title');
-    var currentStep = 1;
-    var setStep = function (n, moveFocus) {
-      currentStep = n;
-      form.classList.toggle("is-step-1", n === 1);
-      form.classList.toggle("is-step-2", n === 2);
-      if (progress) {
-        progress.hidden = false;
-        progress.textContent = "Step " + n + " of 2";
-      }
+    var progressFill = $("#progress-fill");
+    var progressLive = $("#progress-live");
+    var progress = $("#form-progress");
+    var idx = 0;
+    var showStep = function (i, moveFocus) {
+      idx = i;
+      adapt();
+      steps.forEach(function (f, n) { f.hidden = n !== i; });
+      form.classList.toggle("is-first", i === 0);
+      form.classList.toggle("is-last", i === steps.length - 1);
+      if (progressFill) progressFill.style.width = Math.round(((i + 1) / steps.length) * 100) + "%";
+      if (progressLive) progressLive.textContent = "Question " + (i + 1) + " of " + steps.length;
+      if (steps[i].getAttribute("data-step") === "contact") renderTurnstile();
       if (moveFocus) {
-        var heading = n === 1 ? step1Title : step2Title;
-        if (heading) heading.focus();
+        var h = steps[i].querySelector(".form-step-title");
+        if (h) h.focus();
       }
-      if (n === 2) renderTurnstile();
-    };
-    var step1Fields = function () {
-      return [
-        form.querySelector("#f-name"),
-        form.querySelector("#f-looking")
-      ].concat(Array.prototype.slice.call(form.querySelectorAll('input[name="group"]')));
-    };
-    var validateStep1 = function () {
-      var ok = true;
-      var firstInvalid = null;
-      var name = form.querySelector("#f-name");
-      var looking = form.querySelector("#f-looking");
-      var groupChecked = form.querySelector('input[name="group"]:checked');
-      if (name && name.value.trim().length < 2) {
-        name.setCustomValidity("Please enter your name.");
-        ok = false; firstInvalid = firstInvalid || name;
-      } else if (name) name.setCustomValidity("");
-      var groupInputs = form.querySelectorAll('input[name="group"]');
-      if (!groupChecked && groupInputs[0]) {
-        groupInputs[0].setCustomValidity("Please choose who will train.");
-        ok = false; firstInvalid = firstInvalid || groupInputs[0];
-      } else {
-        for (var gi = 0; gi < groupInputs.length; gi++) groupInputs[gi].setCustomValidity("");
-      }
-      if (looking && looking.value.trim().length < 2) {
-        looking.setCustomValidity("Please tell us what you are looking for.");
-        ok = false; firstInvalid = firstInvalid || looking;
-      } else if (looking) looking.setCustomValidity("");
-      if (!ok) {
-        say("Please complete this step, then continue.", "error");
-        if (firstInvalid) {
-          if (typeof firstInvalid.reportValidity === "function") firstInvalid.reportValidity();
-          firstInvalid.focus();
-        }
-      } else {
-        clearStatus();
-      }
-      return ok;
     };
 
-    form.classList.add("has-steps");
-    setStep(1, false);
-    if (progress) progress.hidden = false;
+    var fail = function (msg, el) {
+      say(msg, "error");
+      if (el) { if (el.reportValidity) el.reportValidity(); el.focus(); }
+      return false;
+    };
+    var validateStep = function (key) {
+      clearStatus();
+      if (key === "who" && !currentFor()) return fail("Please choose who this is for.", $('input[name="for"]'));
+      if (key === "contact") {
+        if (!phoneInput.value.trim() || !US_PHONE.test(phoneInput.value)) { phoneInput.setCustomValidity("Enter a 10-digit US phone number."); phoneInput.reportValidity(); phoneInput.addEventListener("input", function once() { phoneInput.setCustomValidity(""); phoneInput.removeEventListener("input", once); }); return fail("Please enter a 10-digit US phone number.", phoneInput); }
+        if (!emailInput.value.trim() || !emailInput.checkValidity()) return fail("Please enter a valid email address.", emailInput);
+        if (firstInput.value.trim().length < 2) return fail("Please enter your first name.", firstInput);
+      }
+      return true;
+    };
 
+    // "Not sure yet" and the weekdays exclude each other.
+    form.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t.name === "days") {
+        var notSure = t.getAttribute("data-exclusive") === "1";
+        $$('input[name="days"]').forEach(function (d) {
+          if (d === t) return;
+          if (notSure && t.checked) d.checked = false;
+          if (!notSure && t.checked && d.getAttribute("data-exclusive") === "1") d.checked = false;
+        });
+      }
+      if (t.name === "for" || t.name === "goals") adapt();
+    });
+
+    var advanceTimer = null;
     form.addEventListener("click", function (e) {
-      if (e.target.closest("[data-form-next]")) {
+      var t = e.target;
+      if (t.closest("[data-form-next]")) {
         e.preventDefault();
-        if (validateStep1()) setStep(2, true);
+        if (validateStep(steps[idx].getAttribute("data-step"))) showStep(idx + 1, true);
+        return;
       }
-      if (e.target.closest("[data-form-back]")) {
+      if (t.closest("[data-form-back]")) {
         e.preventDefault();
         clearStatus();
-        setStep(1, true);
+        if (idx > 0) showStep(idx - 1, true);
+        return;
+      }
+      // Real taps and mouse clicks on a single-choice question move on by themselves.
+      // Keyboard and screen-reader activation (detail 0) uses the Next button instead.
+      var key = steps[idx].getAttribute("data-step");
+      if (t.tagName === "INPUT" && t.type === "radio" && e.detail > 0 && (key === "who" || key === "exp") && idx < steps.length - 1) {
+        clearTimeout(advanceTimer);
+        advanceTimer = setTimeout(function () {
+          if (steps[idx].getAttribute("data-step") === key && validateStep(key)) showStep(idx + 1, true);
+        }, 260);
       }
     });
 
@@ -252,8 +326,7 @@
 
     if (LIVE || LOCAL) {
       window.onEclipseTurnstile = function () {
-        turnstileLoaded = true;
-        if (currentStep === 2) renderTurnstile();
+        if (steps[idx] && steps[idx].getAttribute("data-step") === "contact") renderTurnstile();
       };
       var ts = document.createElement("script");
       ts.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onEclipseTurnstile";
@@ -265,24 +338,18 @@
       if (help) help.innerHTML = "To send this form, please use it on " + LIVE_LINK + ".";
     }
 
+    form.classList.add("has-steps");
+    if (progress) progress.hidden = false;
+    showStep(0, false);
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (form.classList.contains("has-steps") && currentStep !== 2) {
-        if (validateStep1()) setStep(2, true);
+      if (idx < steps.length - 1) {
+        if (validateStep(steps[idx].getAttribute("data-step"))) showStep(idx + 1, true);
         return;
       }
-      if (!validateStep1()) { setStep(1, true); return; }
-      if (phoneInput) {
-        if (!isValidPhone(phoneInput.value)) {
-          phoneInput.setCustomValidity("Enter a 10-digit US phone number.");
-          say("Please enter a 10-digit US phone number.", "error");
-          phoneInput.reportValidity();
-          phoneInput.focus();
-          return;
-        }
-        phoneInput.setCustomValidity("");
-      }
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (!validateStep("who")) { showStep(steps.indexOf($('[data-step="who"]')), true); return; }
+      if (!validateStep("contact")) return;
       if (!LIVE && !LOCAL) { say("This copy of the site cannot send messages. Please use the form on " + LIVE_LINK + ".", "error", true); return; }
       var data = new FormData(form);
       if (!data.get("cf-turnstile-response")) { say("Please complete the security check above the button, then try again.", "error"); return; }
@@ -292,6 +359,7 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
           if (res.ok && res.j.ok) {
+            try { sessionStorage.setItem("eclipse-for", currentFor()); } catch (err) {}
             window.location.href = "thank-you.html";
             return;
           }
