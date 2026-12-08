@@ -620,3 +620,8 @@ body.thank-you-page .mobile-bar{display:none}
 .confirm-booking-slot .booking-times{font-size:1rem;gap:.5rem}
 .confirm-booking-slot .fm-cta{margin-top:.2rem}
 .booking-optional{margin:0;font-size:.95rem;color:#D9D9D9}
+/* Mobile: let the final-step submit button ("Text me my free trial class") wrap onto two clean lines, not three */
+@media (max-width:480px){
+  .form .form-actions .fm-cta{padding-left:.6rem;padding-right:.6rem;gap:.4rem}
+  .form .form-actions .fm-cta-back{padding-left:.9rem;padding-right:.9rem}
+}
