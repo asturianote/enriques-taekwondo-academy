@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght%400,400;0,700;1,400&family=Montserrat:wght%40600;700;800&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="thank-you-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -61,19 +61,20 @@
         <h2>What happens next</h2>
         <p>We will review your message and get back to you shortly to talk about how Eclipse Taekwondo can fit your family.</p>
         <!-- Owner exception (Master Enrique): show the business Google Voice number on this confirmation page only. Do not add this number to other pages, headers, footers, meta, or structured data. This number may be a click-to-call link on this page and in the shared footer. Do not add any other phone number or email besides info@eclipsetaekwondo.com. -->
-        <!-- BOOKING SLOT. Hidden until a URL is set in BOOKING_URLS (js/main.js). One Google Calendar page for all groups, so each block first
-             shows the visitor's group and its class start times (from the schedule page), then one button. -->
+        <!-- BOOKING OFFER. Hidden until a URL is set in BOOKING_URLS (js/main.js). One Google Calendar page for all groups, so the block
+             shows the visitor's group and its class start times (from the schedule page), then one button. Optional: they can just wait for our call or text. -->
         <div class="booking-slot confirm-booking-slot" data-booking hidden>
-          <h3>Ready to pick your free class time?</h3>
-          <p class="booking-intro">Please choose a time from the list for your group when the calendar opens:</p>
+          <h3>Want to pick your class time now?</h3>
+          <p class="booking-intro">Optional. If you&rsquo;d like, see the available times and choose one from the list for your group when the calendar opens:</p>
           <ul class="booking-times">
             <li data-booking-group="little-warriors"><b>Little Warriors (ages 4&ndash;6):</b> Mon, Wed &amp; Fri at 4:00 PM</li>
             <li data-booking-group="kids"><b>Kids (white &amp; yellow belts):</b> Mon 4:45, Tue 4:00, Wed 4:45 &amp; Thu 4:00 PM</li>
             <li data-booking-group="teens-adults"><b>Teens &amp; Adults:</b> Mon, Tue, Wed &amp; Fri at 7:45 PM</li>
           </ul>
-          <a class="fm-cta-back" data-booking-link href="#" target="_blank" rel="noopener" aria-label="Pick your free class time: choose a time from the list for your group (opens Google Calendar in a new tab)">Pick your free class time</a>
+          <a class="fm-cta" data-booking-link href="#" target="_blank" rel="noopener" aria-label="See available trial class times (opens Google Calendar in a new tab)">See available trial class times <svg class="fm-cta-arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h12m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p class="booking-optional">Or just wait for our call or text.</p>
         </div>
-        <!-- END BOOKING SLOT -->
+        <!-- END BOOKING OFFER -->
         <p class="confirm-call">Want to speak right now? Call us at <a href="tel:+19549980954">(954) 998-0954</a>.</p>
         <p class="confirm-home"><a class="fm-cta" href="index.html">Back to the home page <svg class="fm-cta-arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h12m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
       </div>
