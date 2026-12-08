@@ -230,7 +230,7 @@
     var US_PHONE = /^\s*(?:\+?1[-.\s]*)?(?:\(?([2-9]\d{2})\)?[-.\s]*)([2-9]\d{2})[-.\s]*(\d{4})\s*$/;
     var phoneInput = $("#f-phone");
     var emailInput = $("#f-contact");
-    var firstInput = $("#f-first");
+    var nameInput = $("#f-name");
 
     var currentFor = function () { var c = $('input[name="for"]:checked'); return c ? c.value : ""; };
 
@@ -288,8 +288,8 @@
       if (key === "who" && !currentFor()) return fail("Please choose who this is for.", $('input[name="for"]'));
       if (key === "contact") {
         if (!phoneInput.value.trim() || !US_PHONE.test(phoneInput.value)) { phoneInput.setCustomValidity("Enter a 10-digit US phone number."); phoneInput.reportValidity(); phoneInput.addEventListener("input", function once() { phoneInput.setCustomValidity(""); phoneInput.removeEventListener("input", once); }); return fail("Please enter a 10-digit US phone number.", phoneInput); }
-        if (!emailInput.value.trim() || !emailInput.checkValidity()) return fail("Please enter a valid email address.", emailInput);
-        if (firstInput.value.trim().length < 2) return fail("Please enter your first name.", firstInput);
+        if (nameInput.value.trim().length < 2) return fail("Please enter your name.", nameInput);
+        if (emailInput.value.trim() && !emailInput.checkValidity()) return fail("Please enter a valid email address, or leave it blank.", emailInput);
       }
       return true;
     };
