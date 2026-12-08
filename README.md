@@ -1,7 +1,7 @@
 # Eclipse Taekwondo — website
 
 Static website for **Eclipse Taekwondo**, the Taekwondo school led by Master Enrique Suarez
-(Kukkiwon 4th Dan), opening in 2027 in Southwest Broward, South Florida.
+(Kukkiwon 4th Dan), opening in 2027 in Pembroke Pines, Florida.
 
 Plain HTML/CSS/JS with no build step. All links are relative, so the site works on GitHub Pages
 (project sub-path), on any static host, or straight from the file system. Mobile-first and responsive.
@@ -47,4 +47,4 @@ Nothing private or internal goes on this site:
 - No address, phone numbers, email addresses (not in pages, footer, links or meta tags), family details or birthdates.
 - No prices, tuition, fees, revenue, projections, budgets, lease terms or other business-plan figures.
 - No names of previous employers or schools. No academic history.
-- Location is shown only as "Southwest Broward". Contact is only through the form. The destination address lives only in the Worker's secret settings, never in this repo.
+- Location is shown only as "Pembroke Pines". Contact is only through the form. The destination address lives only in the Worker's secret settings, never in this repo.
