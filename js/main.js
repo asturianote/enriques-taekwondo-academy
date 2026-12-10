@@ -64,10 +64,12 @@
       moreCloseTimer = null;
     }
   };
+  var escaping = false;
   var setMore = function (open) {
     if (!moreWrap || !moreBtn) return;
     if (!open) cancelMoreClose();
     moreWrap.classList.toggle("is-open", open);
+    moreWrap.classList.toggle("is-dismissed", !open);
     moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
   };
   var closeMore = function () { setMore(false); };
@@ -96,7 +98,9 @@
       if (e.key !== "Escape") return;
       if (moreBtn && moreBtn.getAttribute("aria-expanded") === "true") {
         closeMore();
+        escaping = true;
         moreBtn.focus();
+        escaping = false;
         e.preventDefault();
         return;
       }
@@ -115,7 +119,10 @@
     moreBtn.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
-      setMore(moreBtn.getAttribute("aria-expanded") !== "true");
+      var isOpen = moreBtn.getAttribute("aria-expanded") === "true";
+      // Keyboard Enter/Space on desktop: focus already opened the menu, so keep it open.
+      if (e.detail === 0 && isDesktopNav() && isOpen) return;
+      setMore(!isOpen);
     });
     moreWrap.addEventListener("mouseenter", function () {
       if (!isDesktopNav()) return;
@@ -126,7 +133,7 @@
       if (isDesktopNav()) scheduleMoreClose();
     });
     moreWrap.addEventListener("focusin", function () {
-      if (!isDesktopNav()) return;
+      if (!isDesktopNav() || escaping) return;
       cancelMoreClose();
       setMore(true);
     });

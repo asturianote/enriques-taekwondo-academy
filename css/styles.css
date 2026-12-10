@@ -72,6 +72,7 @@ p{margin:0 0 1em}
 .nav-item.has-sub:hover .nav-sub,
 .nav-item.has-sub:focus-within .nav-sub,
 .nav-item.has-sub.is-open .nav-sub{display:block}
+.nav-item.has-sub.is-dismissed .nav-sub{display:none}
 @media (min-width:961px){
   /* Stretch the wrapper to the full header height so the menu can sit flush
      under the gold bar, and fill the small gap to the left of More so a
@@ -326,7 +327,7 @@ a.addl-item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .sched thead th{background:var(--charcoal);color:var(--gold);font:700 .78rem var(--display);letter-spacing:.1em;text-transform:uppercase;padding:.9rem .4rem;border-color:var(--charcoal)}
 .sched tbody th{background:var(--warm-gray);white-space:nowrap;font-weight:700;width:118px}
 .sched td small{display:block;font:italic 400 .72rem var(--body);color:var(--caption);margin-top:.15rem}
-.sched td.open{background:var(--light-gray);color:var(--dash)}
+.sched td.open{background:var(--light-gray);color:#6B6B6B}
 .c-little{background:var(--c-little)}.c-wy{background:var(--c-wy)}.c-gb{background:var(--c-gb)}.c-rr{background:var(--c-rr)}
 .c-bb{background:var(--c-bb)}.c-ta{background:var(--c-ta)}.c-fam{background:var(--c-fam)}.c-priv{background:var(--ivory)}.c-team{background:var(--cream-deep);box-shadow:inset 4px 0 0 var(--gold)}
 .sched-note{font-size:.85rem;color:var(--muted);margin-top:.8rem}
