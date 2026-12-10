@@ -460,8 +460,10 @@ a.addl-item:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .legal li{margin:0 0 .4rem}
 .legal a{text-decoration:underline;text-underline-offset:2px}
 
-.form-privacy{font-size:.9rem;color:#E9E1CF;margin:.15rem 0 0;text-align:center}
-.form-privacy a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+.form-consent{font-size:.9rem;line-height:1.5;color:#E9E1CF;margin:.9rem 0 0;text-align:center}
+.form-consent a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+.form.has-steps .form-consent{display:none}
+.form.has-steps.is-last .form-consent{display:block}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
