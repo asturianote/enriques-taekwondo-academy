@@ -698,15 +698,31 @@ body.thank-you-page .mobile-bar{display:none}
   .adv-card p{grid-column:2;font-size:.93rem}
 }
 
-/* More menu: nested "Advanced Programs" flyout (opens to the LEFT, since More sits near the right edge) */
+/* More menu: nested "Advanced Programs" submenu.
+   Desktop (>=1181px): flyout opens to the RIGHT of the More menu.
+   Tablet (961px-1180px): submenu drops DOWN beneath "Advanced Programs" inside the More menu
+   (a right flyout would run past the right viewport edge at these widths).
+   Mobile (<=960px): indented stack under "Advanced Programs" inside the mobile More menu. */
 .nav-sub-group{position:relative}
 .nav-flyout{list-style:none;margin:0;padding:0}
-@media (min-width:961px){
+@media (min-width:1181px){
   .nav-sub .nav-sub-group > a{position:relative;padding-right:2rem}
-  .nav-sub .nav-sub-group > a::after{content:"";position:absolute;right:1rem;top:50%;width:.42rem;height:.42rem;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
-  .nav-flyout{display:none;position:absolute;top:-3px;right:100%;min-width:13.5rem;padding:.45rem 0;background:var(--black);border:1px solid #2A2A2A;border-top:3px solid var(--gold);box-shadow:0 12px 28px rgba(0,0,0,.35);z-index:61}
-  /* hover bridge: covers the seam between the parent item and the flyout */
-  .nav-flyout::before{content:"";position:absolute;top:0;bottom:0;right:-14px;width:14px}
+  .nav-sub .nav-sub-group > a::after{content:"";position:absolute;right:1rem;top:50%;width:.42rem;height:.42rem;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+  .nav-flyout{display:none;position:absolute;top:-3px;left:100%;min-width:13.5rem;padding:.45rem 0;background:var(--black);border:1px solid #2A2A2A;border-top:3px solid var(--gold);box-shadow:0 12px 28px rgba(0,0,0,.35);z-index:61}
+  /* hover bridge: covers the seam on the right between the parent item and the flyout */
+  .nav-flyout::before{content:"";position:absolute;top:0;bottom:0;left:-14px;width:14px}
+  .nav-sub-group:hover > .nav-flyout,
+  .nav-sub-group:focus-within > .nav-flyout,
+  .nav-sub-group.is-flyout-open > .nav-flyout{display:block}
+  .nav-sub-group.is-flyout-dismissed > .nav-flyout{display:none}
+}
+@media (min-width:961px) and (max-width:1180px){
+  .nav-sub .nav-sub-group > a{position:relative;padding-right:2rem}
+  .nav-sub .nav-sub-group > a::after{content:"";position:absolute;right:1.05rem;top:50%;width:.42rem;height:.42rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+  .nav-sub-group:hover > a::after,
+  .nav-sub-group:focus-within > a::after{transform:translateY(-30%) rotate(-135deg)}
+  .nav-flyout{display:none;padding:.1rem 0 .3rem;background:#1A1A1A}
+  .nav-sub .nav-flyout a{padding-left:2.1rem;font-size:.74rem;color:#D9D9D9}
   .nav-sub-group:hover > .nav-flyout,
   .nav-sub-group:focus-within > .nav-flyout,
   .nav-sub-group.is-flyout-open > .nav-flyout{display:block}
