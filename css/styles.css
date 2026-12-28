@@ -697,3 +697,56 @@ body.thank-you-page .mobile-bar{display:none}
   .adv-card h2{font-size:1.08rem;margin-bottom:.25rem}
   .adv-card p{grid-column:2;font-size:.93rem}
 }
+
+/* More menu: nested "Advanced Programs" flyout (opens to the LEFT, since More sits near the right edge) */
+.nav-sub-group{position:relative}
+.nav-flyout{list-style:none;margin:0;padding:0}
+@media (min-width:961px){
+  .nav-sub .nav-sub-group > a{position:relative;padding-right:2rem}
+  .nav-sub .nav-sub-group > a::after{content:"";position:absolute;right:1rem;top:50%;width:.42rem;height:.42rem;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+  .nav-flyout{display:none;position:absolute;top:-3px;right:100%;min-width:13.5rem;padding:.45rem 0;background:var(--black);border:1px solid #2A2A2A;border-top:3px solid var(--gold);box-shadow:0 12px 28px rgba(0,0,0,.35);z-index:61}
+  /* hover bridge: covers the seam between the parent item and the flyout */
+  .nav-flyout::before{content:"";position:absolute;top:0;bottom:0;right:-14px;width:14px}
+  .nav-sub-group:hover > .nav-flyout,
+  .nav-sub-group:focus-within > .nav-flyout,
+  .nav-sub-group.is-flyout-open > .nav-flyout{display:block}
+  .nav-sub-group.is-flyout-dismissed > .nav-flyout{display:none}
+}
+@media (max-width:960px){
+  .nav-sub .nav-flyout{display:block;padding:0 0 .2rem}
+  .nav-sub .nav-flyout a{padding-left:2.1rem;font-size:.78rem;color:#D9D9D9}
+  .nav-sub .nav-flyout li:last-child a{border-bottom:0}
+}
+
+/* Advanced Programs hub: whole card is a link */
+.adv-grid{align-items:stretch}
+a.adv-card{display:flex;flex-direction:column;padding:0;overflow:hidden;color:inherit;text-decoration:none;border:1px solid transparent;border-top:5px solid var(--gold);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+a.adv-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 2px 4px rgba(17,17,17,.08),0 14px 32px rgba(17,17,17,.14)}
+a.adv-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 6px var(--black)}
+.adv-card .adv-media{display:block;aspect-ratio:4/3;background:#111;overflow:hidden}
+.adv-card .adv-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+a.adv-card:hover .adv-media img{transform:scale(1.03)}
+.adv-card .adv-body{display:flex;flex-direction:column;flex:1;padding:1rem 1.1rem 1.15rem}
+.adv-card h2{font-size:1.15rem;margin:0 0 .4rem;color:var(--text)}
+.adv-card p{margin:0 0 .8rem;font-size:.95rem;color:var(--text-2)}
+.adv-more{margin-top:auto;font:700 .8rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--kicker-light)}
+a.adv-card:hover .adv-more{color:var(--black)}
+@media (max-width:639px){
+  a.adv-card{display:flex;flex-direction:column;padding:0}
+  .adv-card h2{font-size:1.15rem}
+  .adv-card p{font-size:.95rem}
+}
+
+/* Team pages */
+.crumbs{font-size:.9rem;margin:0 0 1rem;color:var(--on-black)}
+.crumbs a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+.crumbs span[aria-hidden]{margin:0 .45rem;color:#BDBDBD}
+.team-split{display:grid;gap:1.75rem;align-items:center}
+@media (min-width:860px){.team-split{grid-template-columns:1.05fr 1fr;gap:2.5rem}}
+.team-media{margin:0;border-top:5px solid var(--gold);border-radius:0 0 8px 8px;overflow:hidden;box-shadow:0 1px 2px rgba(17,17,17,.06),0 8px 24px rgba(17,17,17,.08)}
+.team-media img{display:block;width:100%;height:auto}
+.team-copy h2{margin-top:0}
+.team-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
+.team-links a{display:inline-block;padding:.5rem .9rem;border:1px solid var(--gold-deep);border-radius:999px;font:700 .82rem var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--text);text-decoration:none;background:var(--white)}
+.team-links a:hover{background:var(--gold);border-color:var(--gold)}
+.team-links a[aria-current="page"]{background:var(--black);color:var(--gold);border-color:var(--black)}
